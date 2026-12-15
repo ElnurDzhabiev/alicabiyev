@@ -18,6 +18,94 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+img,
+svg,
+a {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+.screenshot-guard {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.55), transparent 35%),
+    radial-gradient(circle at 85% 90%, rgba(190, 160, 110, 0.08), transparent 40%);
+  color: var(--ink);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.08s linear, visibility 0.08s linear;
+}
+
+.screenshot-guard.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.screenshot-guard-inner {
+  max-width: 560px;
+}
+
+.screenshot-guard-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 22px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--accent);
+  font-family: var(--serif-display);
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.screenshot-guard-title {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-family: var(--serif-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.screenshot-guard-text {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--serif-body);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
@@ -1000,6 +1088,38 @@ h2 {
   .poem-nav-link.next {
     margin-left: 0;
     text-align: left;
+  }
+}
+
+@media print {
+  html,
+  body {
+    visibility: hidden !important;
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .screenshot-guard,
+  .screenshot-guard * {
+    visibility: visible !important;
+  }
+
+  .screenshot-guard {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: #ffffff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .screenshot-guard.is-visible {
+    opacity: 1 !important;
   }
 }
 
