@@ -97,37 +97,55 @@
     hideGuard();
   });
 
+  function blockCopyEvent(e) {
+    if (isEditable(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.clipboardData) e.clipboardData.setData("text/plain", "");
+    showGuard(1200);
+    return false;
+  }
+
+  window.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+    return false;
+  }, true);
+
   document.addEventListener("contextmenu", function (e) {
     e.preventDefault();
     return false;
-  });
+  }, true);
 
   document.addEventListener("selectstart", function (e) {
     if (!isEditable(e.target)) {
       e.preventDefault();
       return false;
     }
-  });
+  }, true);
+
+  document.addEventListener("mousedown", function (e) {
+    if (!isEditable(e.target) && e.detail > 1) {
+      e.preventDefault();
+      return false;
+    }
+  }, true);
 
   document.addEventListener("dragstart", function (e) {
     e.preventDefault();
     return false;
-  });
+  }, true);
 
-  document.addEventListener("copy", function (e) {
-    if (!isEditable(e.target)) {
-      e.preventDefault();
-      if (e.clipboardData) e.clipboardData.setData("text/plain", "");
-      showGuard(1200);
-    }
-  });
+  window.addEventListener("copy", blockCopyEvent, true);
+  window.addEventListener("cut", blockCopyEvent, true);
+  window.addEventListener("beforecopy", function (e) {
+    if (!isEditable(e.target)) e.preventDefault();
+  }, true);
+  window.addEventListener("beforecut", function (e) {
+    if (!isEditable(e.target)) e.preventDefault();
+  }, true);
 
-  document.addEventListener("cut", function (e) {
-    if (!isEditable(e.target)) {
-      e.preventDefault();
-      if (e.clipboardData) e.clipboardData.setData("text/plain", "");
-    }
-  });
+  document.addEventListener("copy", blockCopyEvent, true);
+  document.addEventListener("cut", blockCopyEvent, true);
 
   document.addEventListener("keydown", function (e) {
     var key = e.key || "";
@@ -147,9 +165,10 @@
 
     if (blockForbiddenKeys(e)) {
       e.preventDefault();
+      e.stopPropagation();
       return false;
     }
-  });
+  }, true);
 
   document.addEventListener("keyup", function (e) {
     var key = e.key || "";
@@ -157,7 +176,7 @@
       showGuard(2500);
       clearClipboard();
     }
-  });
+  }, true);
 
   document.addEventListener("selectionchange", function () {
     var active = document.activeElement;
